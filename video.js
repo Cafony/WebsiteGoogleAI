@@ -128,8 +128,8 @@
                                 <div class="d-flex gap-2">
                                     <button type="button"
                                             class="btn btn-outline-dark btn-sm video-image-btn"
-                                            data-image-base="${escapeHtml(`images/tablaturas/videos/${encodeURIComponent(v.title)}`)}"
-                                            data-image-title="${escapeHtml(v.title)}">
+                                            data-image-title="${escapeHtml(v.title)}"
+                                            data-image-file="${escapeHtml(v.imageFile || "")}">
                                         <i class="bi bi-eye me-1"></i>Ver
                                     </button>
                                     <button type="button"
@@ -165,25 +165,26 @@
                 const image = document.getElementById("video-image-preview");
                 const unavailable = document.getElementById("video-image-unavailable");
                 const imageTitle = imageButton.getAttribute("data-image-title") || "";
-                const imageBase = imageButton.getAttribute("data-image-base");
+                const imageFile = imageButton.getAttribute("data-image-file") || "";
 
                 if (!modalEl || !image || !unavailable) return;
 
                 if (modalTitle) modalTitle.textContent = imageTitle;
                 image.alt = imageTitle;
-                image.classList.remove("d-none");
-                unavailable.classList.add("d-none");
-                let triedPngFallback = false;
-                image.onerror = function () {
-                    if (!triedPngFallback) {
-                        triedPngFallback = true;
-                        image.src = imageBase + ".png";
-                        return;
-                    }
+                if (!imageFile) {
+                    image.onerror = null;
+                    image.removeAttribute("src");
                     image.classList.add("d-none");
                     unavailable.classList.remove("d-none");
-                };
-                image.src = imageBase + ".jpg";
+                } else {
+                    image.classList.remove("d-none");
+                    unavailable.classList.add("d-none");
+                    image.onerror = function () {
+                        image.classList.add("d-none");
+                        unavailable.classList.remove("d-none");
+                    };
+                    image.src = `images/tablaturas/videos/${encodeURIComponent(imageFile)}`;
+                }
                 bootstrap.Modal.getOrCreateInstance(modalEl).show();
                 return;
             }

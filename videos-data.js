@@ -80,13 +80,13 @@ const VIDEOS_DATA = [
 
 //---------------------------------GUITARRA ELECTRICA----------------------------------------------------  
 
-{id: "video-001", title: "Eagles - Hotel California Solo",youtubeID: "xwyaHv73aCs", tag: "Guitarra Electrica", price: 0},
-{id: "video-002", title: "Iron Maiden - Wasted years Solo",youtubeID: "Q9V5vMv6eb8", tag: "Guitarra Electrica", price: 0},
-{id: "video-003", title: "ACDC - Highway to Hell Solo",youtubeID: "P1N7vTeUCeU", tag: "Guitarra Electrica", price: 0},
-{id: "video-004", title: "Metallica - Enter Sandman Solo",youtubeID: "hkBIZa5aVWc", tag: "Guitarra Electrica", price: 0},
-{id: "video-005", title: "Guns and Roses - Sweet Child O Mine Solo",youtubeID: "8wJ122i1MVk", tag: "Guitarra Electrica", price: 0},
-{id: "video-006", title: "ACDC - Thunderstruck Solo",youtubeID: "nmWWW5zu7UA", tag: "Guitarra Electrica", price: 0},
-{id: "video-008", title: "Black Sabbath - Crazy Train Solo",youtubeID: "WC5Ey4M5q9Q", tag: "Guitarra Electrica", price: 0},
+{id: "video-001", title: "Eagles - Hotel California Solo",youtubeID: "xwyaHv73aCs", tag: "Guitarra Electrica", price: 0, imageFile: "Eagles - Hotel California Solo.png"},
+{id: "video-002", title: "Iron Maiden - Wasted years Solo",youtubeID: "Q9V5vMv6eb8", tag: "Guitarra Electrica", price: 0, imageFile: "Iron Maiden - Wasted Years Solo.png"},
+{id: "video-003", title: "ACDC - Highway to Hell Solo",youtubeID: "P1N7vTeUCeU", tag: "Guitarra Electrica", price: 0, imageFile: "ACDC - Highway to hell Solo.png"},
+{id: "video-004", title: "Metallica - Enter Sandman Solo",youtubeID: "hkBIZa5aVWc", tag: "Guitarra Electrica", price: 0, imageFile: "Metallica - Enter Sandman Solo.png"},
+{id: "video-005", title: "Guns and Roses - Sweet Child O Mine Solo",youtubeID: "8wJ122i1MVk", tag: "Guitarra Electrica", price: 0, imageFile: "Guns and Roses - Sweet Child O Mine Solo.png"},
+{id: "video-006", title: "ACDC - Thunderstruck Solo",youtubeID: "nmWWW5zu7UA", tag: "Guitarra Electrica", price: 0, imageFile: "ACDC - THUNDERSTRUCK Solo.png"},
+{id: "video-008", title: "Black Sabbath - Crazy Train Solo",youtubeID: "WC5Ey4M5q9Q", tag: "Guitarra Electrica", price: 0, imageFile: "Black Sabbath - Crazy Train SOLO.png"},
 
 
 
