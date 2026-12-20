@@ -13,10 +13,17 @@
       .map((line) => line.trim())
       .filter((line) => line && line.includes("_"))
       .map((line, index) => {
-        const parts = line.split("_");
-        const titulo = (parts[0] || "").trim();
-        const categoria = (parts[1] || "").trim();
-        const precoRaw = (parts[2] || "0").trim();
+        const parts = line.split("_").map((part) => part.trim());
+        const categoryPriceTitle = /^\d+(?:[.,]\d+)?$/.test(parts[1] || "");
+        const titulo = categoryPriceTitle
+          ? parts.slice(2).join("_").trim()
+          : (parts[0] || "").trim();
+        const categoria = categoryPriceTitle
+          ? (parts[0] || "").trim()
+          : (parts[1] || "").trim();
+        const precoRaw = categoryPriceTitle
+          ? parts[1]
+          : (parts[2] || "0");
         const preco = parseFloat(precoRaw.replace(/[^\d.,]/g, "").replace(",", ".")) || 0;
         return {
           id: `prod-${index + 1}`,
@@ -209,8 +216,8 @@
           (p, idx) => `
           <tr>
             <td class="fw-semibold">${escapeHtml(p.titulo)}</td>
-            <td><span class="badge bg-secondary">${escapeHtml(p.categoria)}</span></td>
-            <td class="text-end">
+            <td class="text-end text-nowrap pe-1"><span class="badge bg-secondary">${escapeHtml(p.categoria)}</span></td>
+            <td class="text-end text-nowrap ps-1">
               <button type="button" class="btn btn-dark btn-sm product-info-btn" data-index="${start + idx}">
                 <i class="bi bi-info-circle me-1"></i> Informação
               </button>

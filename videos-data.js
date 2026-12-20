@@ -7,7 +7,7 @@ const VIDEOS_DATA = [
 
 
 //---------------------------------GUITARRA PORTUGUESA---------------------------------------------------
-  {id: "video-001", title: "Fado Loucura - Fernando Mauricio (DEMO)",youtubeID: "NBs4l0u45vw", tag: "Guitarra Portuguesa", price: 0},
+{id: "video-001", title: "Fado Loucura - Fernando Mauricio (DEMO)",youtubeID: "NBs4l0u45vw", tag: "Guitarra Portuguesa", price: 0},
 {id: "video-002", title: "Fado Rosita em SOL - Video Aula",youtubeID: "QsGuPL2szEI", tag: "Guitarra Portuguesa", price: 0},
 {id: "video-003", title: "Fado Alberto Como tocar guitarra portuguesa",youtubeID: "qaWpuu8oqK4", tag: "Guitarra Portuguesa", price: 0},
 {id: "video-004", title: "Nem as paredes confesso (A) Melodia",youtubeID: "4NQFgrc0NW8", tag: "Guitarra Portuguesa", price: 0},
@@ -80,13 +80,13 @@ const VIDEOS_DATA = [
 
 //---------------------------------GUITARRA ELECTRICA----------------------------------------------------  
 
-{id: "video-001", title: "Solo Hotel California - Eagles",youtubeID: "xwyaHv73aCs", tag: "Guitarra Electrica", price: 10},
-{id: "video-002", title: "Wasted years - Iron Maiden (Como tocar)",youtubeID: "Q9V5vMv6eb8", tag: "Guitarra Electrica", price: 10},
-{id: "video-003", title: "Highway to Hell , Como tocar, Solo",youtubeID: "P1N7vTeUCeU", tag: "Guitarra Electrica", price: 10},
-{id: "video-004", title: "Enter Sandman Metallica  (Lisboa, Seixal, Almada, Portugal)",youtubeID: "hkBIZa5aVWc", tag: "Guitarra Electrica", price: 10},
-{id: "video-005", title: "Sweet Child O Mine Guns and Roses   (Lisboa, Seixal, Almada, Portugal)",youtubeID: "8wJ122i1MVk", tag: "Guitarra Electrica", price: 10},
-{id: "video-006", title: "Thunderstruck AC/DC Intro Guitar Solo  (Lisboa, Seixal, Almada, Portugal)",youtubeID: "nmWWW5zu7UA", tag: "Guitarra Electrica", price: 10},
-{id: "video-008", title: "Crazy Train Solo Black Sabbath",youtubeID: "WC5Ey4M5q9Q", tag: "Guitarra Electrica", price: 10},
+{id: "video-001", title: "Eagles - Hotel California Solo",youtubeID: "xwyaHv73aCs", tag: "Guitarra Electrica", price: 0},
+{id: "video-002", title: "Iron Maiden - Wasted years Solo",youtubeID: "Q9V5vMv6eb8", tag: "Guitarra Electrica", price: 0},
+{id: "video-003", title: "ACDC - Highway to Hell Solo",youtubeID: "P1N7vTeUCeU", tag: "Guitarra Electrica", price: 0},
+{id: "video-004", title: "Metallica - Enter Sandman Solo",youtubeID: "hkBIZa5aVWc", tag: "Guitarra Electrica", price: 0},
+{id: "video-005", title: "Guns and Roses - Sweet Child O Mine Solo",youtubeID: "8wJ122i1MVk", tag: "Guitarra Electrica", price: 0},
+{id: "video-006", title: "ACDC - Thunderstruck Solo",youtubeID: "nmWWW5zu7UA", tag: "Guitarra Electrica", price: 0},
+{id: "video-008", title: "Black Sabbath - Crazy Train Solo",youtubeID: "WC5Ey4M5q9Q", tag: "Guitarra Electrica", price: 0},
 
 
 

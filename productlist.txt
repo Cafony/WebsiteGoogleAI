@@ -22,7 +22,6 @@ Guitarra Portuguesa_15_Viola de Fado_10_FADO CORRIDO [F] - Senhora do Livramento
 Guitarra Portuguesa_15_Viola de Fado_10_FADO CRAVO [A] - A Viela
 Guitarra Portuguesa_20_Viola de Fado_10_Fado Loucura [D] - Ana Mauricio
 Guitarra Portuguesa_20_Viola de Fado_10_Fado Loucura [D] - Fernando Mauricio
-Guitarradas
 Guitarradas_25_Balada Da Saudade - Antonio Parreira
 Guitarradas_25_Corrido Do Mestre Ze - Jaime Santos
 Guitarradas_25_Corrido Do Nelito - Ricardo Araujo

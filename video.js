@@ -28,7 +28,8 @@
 
     function initVideosPage() {
 
-        const container = document.getElementById("videos-container");
+        const container = document.getElementById("video-cards") ||
+            document.getElementById("videos-container");
         const titleEl = document.getElementById("videos-title");
         const subtitleEl = document.getElementById("videos-subtitle");
 
@@ -124,16 +125,21 @@
                                     ${price.toFixed(2)} &euro;
                                 </span>
 
-                                <button type="button"
-                                        class="btn btn-dark btn-sm add-to-cart-btn"
-                                        data-name="${escapeHtml(v.title)}"
-                                        data-category="${escapeHtml(tag)}"
-                                        data-price="${price}">
-
-                                    <i class="bi bi-cart-plus me-1"></i>
-                                    Comprar
-
-                                </button>
+                                <div class="d-flex gap-2">
+                                    <button type="button"
+                                            class="btn btn-outline-dark btn-sm video-image-btn"
+                                            data-image-base="${escapeHtml(`images/tablaturas/videos/${encodeURIComponent(v.title)}`)}"
+                                            data-image-title="${escapeHtml(v.title)}">
+                                        <i class="bi bi-eye me-1"></i>Ver
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-dark btn-sm add-to-cart-btn"
+                                            data-name="${escapeHtml(v.title)}"
+                                            data-category="${escapeHtml(tag)}"
+                                            data-price="${price}">
+                                        <i class="bi bi-cart-plus me-1"></i>Comprar
+                                    </button>
+                                </div>
 
                             </div>
 
@@ -150,6 +156,37 @@
         // Play video inside the card
 
         container.addEventListener("click", function (event) {
+
+            const imageButton = event.target.closest(".video-image-btn");
+
+            if (imageButton) {
+                const modalEl = document.getElementById("videoImageModal");
+                const modalTitle = document.getElementById("video-image-title");
+                const image = document.getElementById("video-image-preview");
+                const unavailable = document.getElementById("video-image-unavailable");
+                const imageTitle = imageButton.getAttribute("data-image-title") || "";
+                const imageBase = imageButton.getAttribute("data-image-base");
+
+                if (!modalEl || !image || !unavailable) return;
+
+                if (modalTitle) modalTitle.textContent = imageTitle;
+                image.alt = imageTitle;
+                image.classList.remove("d-none");
+                unavailable.classList.add("d-none");
+                let triedPngFallback = false;
+                image.onerror = function () {
+                    if (!triedPngFallback) {
+                        triedPngFallback = true;
+                        image.src = imageBase + ".png";
+                        return;
+                    }
+                    image.classList.add("d-none");
+                    unavailable.classList.remove("d-none");
+                };
+                image.src = imageBase + ".jpg";
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                return;
+            }
 
             const button = event.target.closest(".video-play-btn");
 

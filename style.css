@@ -11,3 +11,44 @@ body { display: flex; flex-direction: column; min-height: 100vh; background-colo
 .site-search-form { min-width: 220px; }
 .site-search-form .form-control::placeholder { color: #adb5bd; }
 .site-search-dropdown { position: absolute; top: calc(100% + 0.35rem); right: 0; width: 100%; min-width: 290px; max-height: 360px; overflow-y: auto; z-index: 1080; }
+
+
+/* ------------------------------------Video thumbnails */
+
+.video-player-container {
+    position: relative;
+    width: 100%;
+    background: #000;
+}
+
+.video-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.video-play-btn {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    background: #000;
+}
+
+.video-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ff0000;
+    font-size: 65px;
+    transition: transform 0.2s;
+}
+
+.video-play-btn:hover .video-play-icon {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.video-player-container iframe {
+    border: 0;
+}
