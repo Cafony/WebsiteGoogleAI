@@ -32,6 +32,12 @@
             document.getElementById("videos-container");
         const titleEl = document.getElementById("videos-title");
         const subtitleEl = document.getElementById("videos-subtitle");
+        const downloadForm = document.getElementById("video-download-form");
+        const downloadButton = document.getElementById("video-image-download");
+        const downloadStatus = document.getElementById("video-download-status");
+        let imageReady = false;
+        let currentImageFile = "";
+        let currentImageUrl = "";
 
         if (!container) return;
 
@@ -132,13 +138,6 @@
                                             data-image-file="${escapeHtml(v.imageFile || "")}">
                                         <i class="bi bi-eye me-1"></i>Ver
                                     </button>
-                                    <button type="button"
-                                            class="btn btn-dark btn-sm add-to-cart-btn"
-                                            data-name="${escapeHtml(v.title)}"
-                                            data-category="${escapeHtml(tag)}"
-                                            data-price="${price}">
-                                        <i class="bi bi-cart-plus me-1"></i>Comprar
-                                    </button>
                                 </div>
 
                             </div>
@@ -171,7 +170,21 @@
 
                 if (modalTitle) modalTitle.textContent = imageTitle;
                 image.alt = imageTitle;
+                imageReady = false;
+                currentImageFile = imageFile;
+                currentImageUrl = "";
+                if (downloadForm) {
+                    downloadForm.classList.add("d-none");
+                    downloadForm.reset();
+                }
+                if (downloadStatus) downloadStatus.replaceChildren();
+                if (downloadButton) {
+                    downloadButton.classList.add("d-none");
+                    downloadButton.disabled = true;
+                    downloadButton.innerHTML = '<i class="bi bi-download me-1"></i>Download';
+                }
                 if (!imageFile) {
+                    image.onload = null;
                     image.onerror = null;
                     image.removeAttribute("src");
                     image.classList.add("d-none");
@@ -179,11 +192,25 @@
                 } else {
                     image.classList.remove("d-none");
                     unavailable.classList.add("d-none");
+                    const imageUrl = `images/tablaturas/videos/${encodeURIComponent(imageFile)}`;
+                    image.onload = function () {
+                        if (image.src !== new URL(imageUrl, window.location.href).href) return;
+                        imageReady = true;
+                        currentImageUrl = image.src;
+                        if (downloadForm) downloadForm.classList.remove("d-none");
+                        if (downloadButton) {
+                            downloadButton.disabled = false;
+                            downloadButton.classList.remove("d-none");
+                        }
+                    };
                     image.onerror = function () {
+                        imageReady = false;
                         image.classList.add("d-none");
                         unavailable.classList.remove("d-none");
+                        if (downloadForm) downloadForm.classList.add("d-none");
+                        if (downloadButton) downloadButton.classList.add("d-none");
                     };
-                    image.src = `images/tablaturas/videos/${encodeURIComponent(imageFile)}`;
+                    image.src = imageUrl;
                 }
                 bootstrap.Modal.getOrCreateInstance(modalEl).show();
                 return;
@@ -213,6 +240,59 @@
             `;
 
         });
+
+        if (downloadForm) {
+            downloadForm.addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                if (!downloadButton || !imageReady || !currentImageFile || !currentImageUrl) return;
+                if (typeof emailjs === "undefined" || typeof EMAIL_CONFIG === "undefined") {
+                    if (downloadStatus) {
+                        downloadStatus.innerHTML = '<div class="alert alert-danger py-2">O serviço de envio está indisponível. Tente novamente mais tarde.</div>';
+                    }
+                    return;
+                }
+
+                const formData = new FormData(downloadForm);
+                const imageFile = currentImageFile;
+                const imageUrl = currentImageUrl;
+                const imageTitle = document.getElementById("video-image-title").textContent;
+                downloadButton.disabled = true;
+                downloadButton.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>A enviar...';
+                if (downloadStatus) downloadStatus.replaceChildren();
+
+                try {
+                    emailjs.init({ publicKey: EMAIL_CONFIG.publicKey });
+                    await emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.contactTemplateId, {
+                        nome: formData.get("nome"),
+                        telefone: formData.get("telefone"),
+                        morada: formData.get("morada"),
+                        localidade: formData.get("localidade"),
+                        email: formData.get("email"),
+                        mensagem: `${formData.get("mensagem")}\n\nImagem para download: ${imageTitle}`
+                    });
+
+                    const link = document.createElement("a");
+                    link.href = imageUrl;
+                    link.download = imageFile;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    downloadForm.reset();
+                    if (downloadStatus) {
+                        downloadStatus.innerHTML = '<div class="alert alert-success py-2">Dados enviados. O download da imagem foi iniciado.</div>';
+                    }
+                } catch (error) {
+                    console.error("Erro ao enviar os dados do download:", error);
+                    if (downloadStatus) {
+                        downloadStatus.innerHTML = '<div class="alert alert-danger py-2">Não foi possível enviar os dados. O download não foi iniciado; tente novamente.</div>';
+                    }
+                } finally {
+                    downloadButton.disabled = !imageReady;
+                    downloadButton.innerHTML = '<i class="bi bi-download me-1"></i>Download';
+                }
+            });
+        }
 
     }
 

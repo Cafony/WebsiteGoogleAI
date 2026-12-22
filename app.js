@@ -210,8 +210,15 @@ function initCartPage() {
       total += sub;
       return `<div class="d-flex justify-content-between align-items-center border-bottom py-2">
         <div><div class="fw-semibold">${item.name}</div><small class="text-muted">${item.category} &bull; ${item.qty} x ${item.price.toFixed(2)} &euro;</small></div>
-        <div class="d-flex align-items-center gap-2"><span class="fw-bold">${sub.toFixed(2)} &euro;</span>
-        <button type="button" class="btn btn-sm btn-outline-danger remove-item-btn" data-index="${idx}"><i class="bi bi-trash"></i></button></div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Quantidade de ${item.name}">
+            <button type="button" class="btn btn-outline-secondary quantity-btn" data-action="decrease" data-index="${idx}" aria-label="Diminuir quantidade de ${item.name}"><i class="bi bi-dash"></i></button>
+            <span class="btn btn-outline-secondary disabled" aria-live="polite">${item.qty}</span>
+            <button type="button" class="btn btn-outline-secondary quantity-btn" data-action="increase" data-index="${idx}" aria-label="Aumentar quantidade de ${item.name}"><i class="bi bi-plus"></i></button>
+          </div>
+          <span class="fw-bold">${sub.toFixed(2)} &euro;</span>
+          <button type="button" class="btn btn-sm btn-outline-danger remove-item-btn" data-index="${idx}" aria-label="Remover ${item.name}"><i class="bi bi-trash"></i></button>
+        </div>
       </div>`;
     }).join("");
     totalEl.innerHTML = `${total.toFixed(2)} &euro;`;
@@ -219,10 +226,23 @@ function initCartPage() {
   }
 
   listEl.addEventListener("click", (e) => {
-    const btn = e.target.closest(".remove-item-btn");
+    const btn = e.target.closest(".quantity-btn, .remove-item-btn");
     if (!btn) return;
     const cart = getCart();
-    cart.splice(Number(btn.dataset.index), 1);
+    const index = Number(btn.dataset.index);
+    if (!Number.isInteger(index) || index < 0 || index >= cart.length) return;
+
+    if (btn.classList.contains("remove-item-btn")) {
+      cart.splice(index, 1);
+    } else {
+      const quantity = Number(cart[index].qty) || 1;
+      if (btn.dataset.action === "increase") cart[index].qty = quantity + 1;
+      else if (btn.dataset.action === "decrease") {
+        if (quantity <= 1) cart.splice(index, 1);
+        else cart[index].qty = quantity - 1;
+      } else return;
+    }
+
     saveCart(cart);
     renderCart();
   });
