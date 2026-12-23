@@ -174,6 +174,7 @@ function initMessagePage() {
         telefone: form.telefone.value,
         morada: form.morada.value,
         localidade: form.localidade.value,
+        codigo_postal: form.codigo_postal.value,
         email: form.email.value,
         mensagem: form.mensagem.value
       });
